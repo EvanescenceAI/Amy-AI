@@ -9,6 +9,39 @@ Amy AI is a local-first personal AI assistant and agent project, designed to com
 3. **Voice:** Optional recording, speech-to-text and text-to-speech modules provide the foundation for voice interaction.
 4. **Agent:** The broader desktop project is designed to extend chat into practical tasks through tools, integrations and automation.
 
+## Interactive chat preview
+
+The following is an illustrative conversation using fictional inputs. It shows the format of the public command-line demo; exact model responses vary.
+
+```text
+Amy AI | Type /quit to exit.
+You: I am learning computer networking.
+Amy: Great! We can explore IP addressing, routing and switching.
+You: Give me a practical VLAN exercise.
+Amy: Start with two VLANs on a switch and assign a PC to each.
+You: What subject are we studying?
+Amy: Computer networking, with a focus on VLANs.
+You: /quit
+```
+
+The latest messages are loaded into the next model request, so Amy can respond in context. No existing conversations are distributed with the code.
+
+### System workflow
+
+```mermaid
+flowchart LR
+    U["User prompt"] --> A["Amy AI chat"]
+    A --> L["Local Ollama model"]
+    M[("Local SQLite memory")] -->|"Recent messages"| A
+    L --> R["AI response"]
+    R --> U
+    R -->|"Save reply"| M
+    A -->|"Save prompt"| M
+    A -.->|"Private project scope"| T["Agent tools and automation"]
+```
+
+Solid connections represent the published chat demo. The dashed connection represents the wider agent project, whose task-execution components are not included in this release.
+
 ## Public showcase vs. full desktop project
 
 | Capability | Published source showcase |

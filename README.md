@@ -2,6 +2,12 @@
 
 Amy AI is a local-first personal AI assistant and agent project, designed to combine conversational AI with task-oriented automation while keeping personal data under the user's control.
 
+## Development video
+
+[**▶ Watch the Amy AI development journey (40 seconds, Full HD)**](https://www.twitch.tv/videos/2972581371)
+
+A fast-paced, prerecorded showcase of the broader Amy AI desktop project: real Visual Studio Code footage, selected development milestones, and the current desktop interface. This video demonstrates the wider project, not features shipped in this curated public repository.
+
 ## How Amy AI works
 
 1. **Chat:** The application sends text prompts and recent conversation context to a local language model through Ollama (Qwen3 8B by default).
